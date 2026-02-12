@@ -19,5 +19,6 @@ app.post('/add-resource', (req, res) => {
     db.run("INSERT INTO resources (title, url, category) VALUES (?, ?, ?)", [title, url, category], () => res.redirect('/'));
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => console.log(`🚀 Success! Site is live at http://localhost:${PORT}`));
